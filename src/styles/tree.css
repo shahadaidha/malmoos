@@ -7,138 +7,37 @@
 .tree-scene {
   position: relative;
   overflow: hidden;
-  height: 700px;
+  aspect-ratio: 5 / 4;
   border-radius: 32px;
   border: 2px solid #2a1e22;
-  background: linear-gradient(180deg, #d9c9ec 0%, #e6d8f2 36%, #edf6d2 66%, #d5eea4 86%, #cdea9f 100%);
+  background: #e6d8f2;
   box-shadow: 6px 6px 0 rgba(42, 30, 34, 0.9);
+  isolation: isolate;
 }
 
-.tree-scene::before {
-  content: '';
+.tree-art {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: radial-gradient(420px 320px at 50% 56%, rgba(203, 229, 90, 0.34), transparent 72%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 [data-theme='dark'] .tree-scene {
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.55);
 }
 
-.tree-sky {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.cloud {
-  position: absolute;
-  height: 34px;
-  border-radius: 999px;
-  background: rgba(252, 250, 246, 0.94);
-  box-shadow: 0 6px 0 rgba(42, 30, 34, 0.05);
-}
-
-.cloud::before,
-.cloud::after {
-  content: '';
-  position: absolute;
-  background: inherit;
-  border-radius: 50%;
-}
-
-.cloud::before {
-  width: 44px;
-  height: 44px;
-  top: -22px;
-  left: 16px;
-}
-
-.cloud::after {
-  width: 30px;
-  height: 30px;
-  top: -14px;
-  right: 18px;
-}
-
-@keyframes cloudDrift {
-  from {
-    transform: translateX(-16px);
-  }
-  to {
-    transform: translateX(20px);
-  }
-}
-
-.cloud-1 {
-  width: 88px;
-  height: 30px;
-  top: 62px;
-  left: 2%;
-  animation: cloudDrift 24s ease-in-out infinite alternate;
-}
-
-.cloud-2 {
-  width: 68px;
-  height: 26px;
-  top: 70px;
-  right: 3%;
-  animation: cloudDrift 32s ease-in-out infinite alternate-reverse;
-}
-
-.cloud-2::before {
-  width: 34px;
-  height: 34px;
-  top: -18px;
-  left: 12px;
-}
-
-.cloud-2::after {
-  width: 24px;
-  height: 24px;
-  top: -11px;
-  right: 12px;
-}
-
-.cloud-3 {
-  width: 54px;
-  height: 22px;
-  top: 26px;
-  left: 26%;
-  opacity: 0.82;
-  animation: cloudDrift 20s ease-in-out infinite alternate;
-}
-
-.cloud-3::before {
-  width: 28px;
-  height: 28px;
-  top: -14px;
-  left: 10px;
-}
-
-.cloud-3::after {
-  width: 20px;
-  height: 20px;
-  top: -9px;
-  right: 10px;
-}
-
-.tree-sun {
-  position: absolute;
-  top: 30px;
-  left: 34px;
-  display: block;
-  filter: drop-shadow(0 6px 0 rgba(42, 30, 34, 0.14));
-  animation: spin 44s linear infinite;
-}
-
 .tree-count-chip {
   position: absolute;
   z-index: 7;
   top: 18px;
-  inset-inline-start: 18px;
+  inset-inline-end: 18px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -161,187 +60,6 @@
   border-radius: 50%;
   border: 1.5px solid #2a1e22;
   background: var(--lime);
-}
-
-.tree-body {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.canopy {
-  position: absolute;
-  z-index: 1;
-  aspect-ratio: 1 / 0.86;
-  border-radius: 50%;
-  border: 2px solid rgba(42, 30, 34, 0.16);
-}
-
-.canopy.c1 {
-  width: 32%;
-  left: 34%;
-  top: 0%;
-  background: radial-gradient(circle at 38% 28%, #c9f086, #97d75a 70%, #82c74a 100%);
-}
-
-.canopy.c2 {
-  width: 24%;
-  left: 13%;
-  top: 9%;
-  background: radial-gradient(circle at 42% 30%, #b9ea73, #8fd050 74%);
-}
-
-.canopy.c3 {
-  width: 24%;
-  left: 63%;
-  top: 9%;
-  background: radial-gradient(circle at 42% 30%, #b4e56c, #88cc4e 74%);
-}
-
-.canopy.c4 {
-  width: 22%;
-  left: 2%;
-  top: 34%;
-  background: radial-gradient(circle at 42% 34%, #a9e260, #7fc648 78%);
-}
-
-.canopy.c5 {
-  width: 22%;
-  left: 76%;
-  top: 34%;
-  background: radial-gradient(circle at 42% 34%, #b2e56a, #86cb4c 78%);
-}
-
-.canopy.c6 {
-  width: 40%;
-  left: 30%;
-  top: 28%;
-  background: radial-gradient(circle at 40% 30%, #c3f07f, #93d558 76%);
-}
-
-.canopy.c7,
-.canopy.c8,
-.canopy.c9 {
-  border-color: rgba(42, 30, 34, 0.07);
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.canopy.c7 {
-  width: 13%;
-  left: 37%;
-  top: 7%;
-}
-
-.canopy.c8 {
-  width: 12%;
-  left: 54%;
-  top: 34%;
-  background: rgba(255, 255, 255, 0.17);
-}
-
-.canopy.c9 {
-  width: 8%;
-  left: 20%;
-  top: 17%;
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.trunk {
-  position: absolute;
-  z-index: 2;
-  bottom: 78px;
-  left: calc(50% - 42px);
-  width: 84px;
-  height: 270px;
-  border-radius: 20px 20px 12px 12px;
-  border: 2px solid rgba(42, 30, 34, 0.42);
-  background: linear-gradient(90deg, #a06c46, #c08a59 45%, #8c5c3b);
-}
-
-.trunk-root {
-  position: absolute;
-  z-index: -1;
-  bottom: -9px;
-  width: 58px;
-  height: 26px;
-  border: 2px solid rgba(42, 30, 34, 0.42);
-  border-radius: 50% 50% 40% 40%;
-  background: #9a6845;
-}
-
-.trunk-root.r1 {
-  left: -32px;
-  transform: rotate(-7deg);
-}
-
-.trunk-root.r2 {
-  right: -32px;
-  transform: rotate(7deg);
-}
-
-.trunk-line {
-  position: absolute;
-  width: 28px;
-  height: 2px;
-  border-radius: 2px;
-  background: rgba(42, 30, 34, 0.22);
-}
-
-.trunk-line.l1 {
-  top: 62px;
-  left: 12px;
-}
-
-.trunk-line.l2 {
-  top: 120px;
-  right: 14px;
-}
-
-.tree-ground {
-  position: absolute;
-  z-index: 3;
-  left: -6%;
-  right: -6%;
-  bottom: -70px;
-  height: 200px;
-  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
-  border-top: 2px solid rgba(42, 30, 34, 0.26);
-  background: linear-gradient(180deg, #c3e77c 0%, #9ed35c 60%, #86c44b 100%);
-}
-
-.tree-leaf {
-  position: absolute;
-  z-index: 4;
-  width: 22px;
-  height: 14px;
-  border-radius: 0 100% 0 100%;
-  border: 1.5px solid rgba(42, 30, 34, 0.28);
-  background: #7cc94a;
-}
-
-.tree-leaf.tl1 {
-  bottom: 150px;
-  left: calc(50% + 40px);
-  transform: rotate(24deg);
-}
-
-.tree-leaf.tl2 {
-  bottom: 204px;
-  left: calc(50% - 64px);
-  transform: rotate(-30deg);
-}
-
-.tree-leaf.tl3 {
-  bottom: 118px;
-  left: calc(50% + 76px);
-  transform: rotate(60deg);
-}
-
-.tree-leaf.tl4 {
-  bottom: 262px;
-  left: calc(50% - 12px);
-  background: #a5dd60;
-  transform: rotate(-12deg);
 }
 
 /* ---------- Tree nodes (fruit medallions on the canopy) ---------- */
@@ -392,7 +110,8 @@
 
 .tree-fruit {
   --x: 50%;
-  --y: 10%;
+  --y: 11%;
+  --fs: var(--fruit-size, 112px);
   position: absolute;
   left: var(--x);
   top: var(--y);
@@ -405,52 +124,52 @@
   pointer-events: auto;
   color: #2a1e22;
   text-align: center;
-  transform: translateX(-50%);
+  transform: translate(-50%, calc(var(--fs) / -2));
   animation: fruitBob 5.6s ease-in-out infinite;
 }
 
 .tree-fruit.pos-1 {
   --x: 50%;
-  --y: 4.5%;
+  --y: 11%;
 }
 
 .tree-fruit.pos-2 {
-  --x: 22%;
-  --y: 19%;
+  --x: 25%;
+  --y: 24%;
   animation-delay: -1.4s;
 }
 
 .tree-fruit.pos-3 {
-  --x: 78%;
-  --y: 19%;
+  --x: 75%;
+  --y: 24%;
   animation-delay: -2.8s;
 }
 
 .tree-fruit.pos-4 {
   --x: 50%;
-  --y: 38%;
+  --y: 37%;
   animation-delay: -0.7s;
 }
 
 .tree-fruit.pos-5 {
-  --x: 11.5%;
-  --y: 50%;
+  --x: 14%;
+  --y: 51%;
   animation-delay: -3.4s;
 }
 
 .tree-fruit.pos-6 {
-  --x: 88.5%;
-  --y: 50%;
+  --x: 86%;
+  --y: 51%;
   animation-delay: -2.1s;
 }
 
 @keyframes fruitBob {
   0%,
   100% {
-    transform: translateX(-50%) translateY(0);
+    transform: translate(-50%, calc(var(--fs) / -2)) translateY(0);
   }
   50% {
-    transform: translateX(-50%) translateY(-7px);
+    transform: translate(-50%, calc(var(--fs) / -2)) translateY(-7px);
   }
 }
 
@@ -568,6 +287,7 @@
 }
 
 .tree-fruit.fruit-ghost {
+  --fs: var(--ghost-size, 62px);
   width: var(--ghost-size, 62px);
   gap: 0;
   z-index: 5;
@@ -751,62 +471,6 @@
   border: 1.5px solid #2a1e22;
   background: var(--lime);
   color: #2a1e22;
-}
-
-.tree-ground-decor {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  pointer-events: none;
-}
-
-.flower {
-  position: absolute;
-  font-size: 19px;
-  line-height: 1;
-  color: #f6c9c0;
-  text-shadow: 1px 1px 0 rgba(42, 30, 34, 0.35);
-}
-
-.flower.f1 {
-  bottom: 52px;
-  left: 15%;
-}
-
-.flower.f2 {
-  bottom: 28px;
-  left: 31%;
-  font-size: 15px;
-  color: #fcfaf6;
-}
-
-.flower.f3 {
-  bottom: 44px;
-  right: 17%;
-  color: #f3d98a;
-}
-
-.bush {
-  position: absolute;
-  border-radius: 50% 50% 0 0;
-  border: 2px solid rgba(42, 30, 34, 0.2);
-  border-bottom: none;
-  background: #8fce56;
-}
-
-.bush.b1 {
-  width: 92px;
-  height: 46px;
-  bottom: 28px;
-  right: 8%;
-}
-
-.bush.b2 {
-  width: 70px;
-  height: 36px;
-  bottom: 44px;
-  left: 6%;
-  background: #a3da63;
 }
 
 .tree-cta-row {
@@ -1299,10 +963,6 @@
 /* ---------- Tree scene responsive ---------- */
 
 @media (max-width: 1180px) {
-  .tree-scene {
-    height: 660px;
-  }
-
   .tree-fruit {
     --fruit-size: 104px;
   }
@@ -1311,22 +971,13 @@
     max-width: 152px;
   }
 
-  .trunk {
-    bottom: 70px;
-    height: 244px;
-  }
-
   .sprout-chip,
   .tree-more-chip {
-    bottom: 86px;
+    bottom: 84px;
   }
 }
 
 @media (max-width: 980px) {
-  .tree-scene {
-    height: 620px;
-  }
-
   .tree-fruit {
     --fruit-size: 94px;
     gap: 6px;
@@ -1345,34 +996,18 @@
     font-size: 10px;
   }
 
-  .tree-sun svg {
-    width: 52px;
-    height: 52px;
-  }
-
-  .trunk {
-    bottom: 64px;
-    height: 222px;
-  }
-
-  .tree-ground {
-    bottom: -60px;
-    height: 184px;
-  }
-
   .tree-sign {
     bottom: 20px;
   }
 
   .sprout-chip,
   .tree-more-chip {
-    bottom: 74px;
+    bottom: 72px;
   }
 }
 
 @media (max-width: 760px) {
   .tree-scene {
-    height: 590px;
     border-radius: 26px;
   }
 
@@ -1381,31 +1016,27 @@
   }
 
   .tree-fruit.pos-1 {
-    --y: 4%;
+    --y: 11.5%;
   }
 
   .tree-fruit.pos-2 {
-    --x: 23%;
-    --y: 17%;
+    --y: 21%;
   }
 
   .tree-fruit.pos-3 {
-    --x: 77%;
-    --y: 17%;
+    --y: 21%;
   }
 
   .tree-fruit.pos-4 {
-    --y: 36%;
+    --y: 41%;
   }
 
   .tree-fruit.pos-5 {
-    --x: 14%;
-    --y: 49%;
+    --y: 51%;
   }
 
   .tree-fruit.pos-6 {
-    --x: 86%;
-    --y: 49%;
+    --y: 51%;
   }
 
   .fruit-tag {
@@ -1431,51 +1062,8 @@
     --ghost-size: 50px;
   }
 
-  .trunk {
-    left: calc(50% - 32px);
-    bottom: 58px;
-    width: 64px;
-    height: 198px;
-  }
-
-  .trunk-root {
-    width: 46px;
-    height: 22px;
-  }
-
-  .trunk-root.r1 {
-    left: -24px;
-  }
-
-  .trunk-root.r2 {
-    right: -24px;
-  }
-
-  .trunk-line {
-    width: 22px;
-  }
-
-  .trunk-line.l1 {
-    top: 44px;
-    left: 8px;
-  }
-
-  .trunk-line.l2 {
-    top: 88px;
-    right: 9px;
-  }
-
-  .tree-ground {
-    bottom: -56px;
-    height: 170px;
-  }
-
-  .tree-leaf {
-    display: none;
-  }
-
   .sprout-chip {
-    bottom: 66px;
+    bottom: 52px;
     inset-inline-start: 10px;
     max-width: 200px;
     padding: 7px 10px 7px 7px;
@@ -1490,7 +1078,7 @@
   }
 
   .tree-more-chip {
-    bottom: 66px;
+    bottom: 52px;
     inset-inline-end: 10px;
     font-size: 11px;
     padding: 7px 11px;
@@ -1504,27 +1092,17 @@
     padding-inline-end: 12px;
   }
 
+  .tree-sign::before,
+  .tree-sign::after {
+    bottom: -18px;
+    height: 18px;
+  }
+
   .tree-count-chip {
     top: 12px;
-    inset-inline-start: 12px;
+    inset-inline-end: 12px;
     padding: 5px 10px;
     font-size: 11.5px;
-  }
-
-  .flower.f1 {
-    left: 8%;
-  }
-
-  .flower.f3 {
-    right: 8%;
-  }
-
-  .bush.b1 {
-    right: 2%;
-  }
-
-  .bush.b2 {
-    left: 1%;
   }
 
   .tree-empty-card {
@@ -1534,7 +1112,7 @@
 
 @media (max-width: 560px) {
   .tree-scene {
-    height: 540px;
+    aspect-ratio: 3 / 4;
   }
 
   .tree-fruit {
@@ -1543,35 +1121,37 @@
   }
 
   .tree-fruit.pos-1 {
-    --y: 3.5%;
+    --x: 50%;
+    --y: 12%;
   }
 
   .tree-fruit.pos-2 {
-    --x: 23%;
-    --y: 15%;
+    --x: 14%;
+    --y: 23%;
   }
 
   .tree-fruit.pos-3 {
-    --x: 77%;
-    --y: 15%;
+    --x: 86%;
+    --y: 23%;
   }
 
   .tree-fruit.pos-4 {
-    --y: 34%;
+    --x: 50%;
+    --y: 43%;
   }
 
   .tree-fruit.pos-5 {
-    --x: 15%;
-    --y: 45%;
+    --x: 14%;
+    --y: 52%;
   }
 
   .tree-fruit.pos-6 {
-    --x: 85%;
-    --y: 45%;
+    --x: 86%;
+    --y: 52%;
   }
 
   .fruit-tag {
-    max-width: 104px;
+    max-width: 96px;
     padding: 4px 7px 5px;
     border-radius: 12px;
   }
@@ -1593,76 +1173,69 @@
     height: 16px;
   }
 
-  .canopy.c1 {
-    width: 36%;
-    left: 32%;
+  .sprout-chip {
+    bottom: 74px;
+    inset-inline-start: 10px;
+    max-width: 168px;
+    padding: 6px 8px 6px 6px;
+    padding-inline-start: 6px;
+    padding-inline-end: 8px;
+    border-radius: 15px;
   }
 
-  .canopy.c2 {
-    top: 10%;
+  .sprout-chip strong {
+    font-size: 11px;
   }
 
-  .canopy.c3 {
-    top: 10%;
-  }
-
-  .canopy.c4,
-  .canopy.c5 {
-    width: 24%;
-    top: 32%;
-  }
-
-  .canopy.c5 {
-    left: 74%;
-  }
-
-  .canopy.c6 {
-    width: 46%;
-    left: 27%;
-    top: 30%;
-  }
-
-  .trunk {
-    left: calc(50% - 26px);
-    bottom: 50px;
-    width: 52px;
-    height: 158px;
-  }
-
-  .tree-ground {
-    bottom: -44px;
-    height: 140px;
-  }
-
-  .tree-sun {
-    top: 12px;
-    left: 12px;
-  }
-
-  .tree-sun svg {
-    width: 44px;
-    height: 44px;
-  }
-
-  .tree-sign {
-    bottom: 12px;
-    font-size: 11.5px;
+  .sprout-chip small {
+    font-size: 9.5px;
   }
 
   .tree-more-chip {
+    bottom: 74px;
+    inset-inline-end: 10px;
     font-size: 10.5px;
     padding: 6px 10px;
   }
 
-  .sprout-chip {
-    max-width: 176px;
+  .tree-sign {
+    bottom: 14px;
+    font-size: 11.5px;
+    padding: 6px 11px 6px 7px;
+    padding-inline-start: 7px;
+    padding-inline-end: 11px;
+  }
+
+  .tree-sign::before,
+  .tree-sign::after {
+    bottom: -12px;
+    height: 12px;
+    width: 7px;
+  }
+
+  .sign-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .tree-count-chip {
+    top: 10px;
+    inset-inline-end: 10px;
+    padding: 4px 9px;
+    font-size: 10.5px;
+    gap: 6px;
   }
 
   .tree-empty-card {
     padding: 18px 14px;
+    border-radius: 22px;
   }
 
   .tree-empty-card h3 {
     font-size: 19px;
+  }
+
+  .tree-empty-card p {
+    font-size: 12.5px;
   }
 }

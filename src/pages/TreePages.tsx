@@ -19,6 +19,7 @@ import {
 } from 'lucide-react'
 import { useStore } from '../store'
 import { BADGES, badgeLabel } from '../data'
+import { asset } from '../lib/asset'
 import { EmptyState, PageHero, SectionTitle, Sparkles as SparkleDots, StarBurst, Stars } from '../components/ui'
 import type { Project } from '../types'
 
@@ -45,41 +46,13 @@ export function AchievementTree() {
       </PageHero>
 
       <section className="tree-scene" aria-label="شجرة المشاريع المكتملة">
-        <div className="tree-sky">
-          <span className="cloud cloud-1" />
-          <span className="cloud cloud-2" />
-          <span className="cloud cloud-3" />
-          <span className="tree-sun"><StarBurst size={64} tone="gold" /></span>
-        </div>
+        <img className="tree-art" src={asset('/assets/tree.jpg')} alt="" aria-hidden="true" />
 
         <div className="tree-count-chip">
           <span className="tree-count-dot" />
           {completed.length === 0
             ? 'شجرتك تنتظر أول ورقة'
             : `${completed.length} ${completed.length === 1 ? 'ورقة' : 'أوراق'} على شجرتك`}
-        </div>
-
-        <div className="tree-body" aria-hidden="true">
-          <div className="canopy c1" />
-          <div className="canopy c2" />
-          <div className="canopy c3" />
-          <div className="canopy c4" />
-          <div className="canopy c5" />
-          <div className="canopy c6" />
-          <div className="canopy c7" />
-          <div className="canopy c8" />
-          <div className="canopy c9" />
-          <div className="trunk">
-            <span className="trunk-root r1" />
-            <span className="trunk-root r2" />
-            <span className="trunk-line l1" />
-            <span className="trunk-line l2" />
-          </div>
-          <div className="tree-ground" />
-          <span className="tree-leaf tl1" />
-          <span className="tree-leaf tl2" />
-          <span className="tree-leaf tl3" />
-          <span className="tree-leaf tl4" />
         </div>
 
         <div className="tree-nodes">
@@ -152,14 +125,6 @@ export function AchievementTree() {
           <span className="sign-icon"><Rocket size={20} /></span>
           <span>اصنع ذكرى جديدة!</span>
         </Link>
-
-        <div className="tree-ground-decor" aria-hidden="true">
-          <span className="flower f1">✿</span>
-          <span className="flower f2">✿</span>
-          <span className="flower f3">✿</span>
-          <span className="bush b1" />
-          <span className="bush b2" />
-        </div>
       </section>
 
       <div className="tree-cta-row">
