@@ -1,0 +1,9 @@
+node_modules/
+dist/
+vibe_images/
+*.tsbuildinfo
+*.qoder.site
+.DS_Store
+.env
+.env.*
+npm-debug.log*
