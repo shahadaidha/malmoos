@@ -42,12 +42,14 @@ Core principles baked into the product:
 - **Child Home dashboard** — greeting hero, stats (projects, stars, badges), current project card with progress, quick actions, and a themed hero for projects.
 - **New Project wizard** (`/child/new`):
   - Idea capture by **text**, **voice** (browser speech recognition with graceful fallback), or **image** upload (stored locally as a data URL).
-  - **Idea analysis**: a local rule-based analyzer (`src/lib/ideas.ts`) that classifies the idea, suggests a project category, a title, a summary, an estimated duration, safety notes, a tool list (owned / missing), and step-by-step instructions.
+  - **Idea analysis**: a local rule-based analyzer (`src/lib/ideas.ts`) that classifies the idea, suggests a project category, a title, a summary, an estimated duration, safety notes, a tool list (owned / missing), and step-by-step instructions — also kept as the offline/rate-limited fallback.
+  - **Malmoos Smart Assistant (AI)**: the idea is sent from the browser (keyless) to an OpenAI-compatible endpoint (`https://text.pollinations.ai/openai`, model `openai-fast`, `response_format: json_object`) which returns a kid-safe JSON plan: title, category, summary, 3–4 steps with checklists and hints, possibly missing tools, skills, badge, and a safety note. Responses are validated and sanitized (Latin text stripped, structure enforced); on network failure or rate limit the app falls back to the local engine with a friendly toast.
+  - **"Suggest ideas" button**: the AI proposes 3 safe hands-on project ideas based on the child's age and interest, selectable with one tap.
   - **Mode choice**: *Family project* (invite family members from the family list, each with accept/pending status) or *Solo project*.
   - **Tools check**: owned / missing tools, plus **alternative suggestions** (e.g., "بديل متاح في البيت") that a parent must approve before the project starts.
 - **Projects list** (`/child/projects`) — all projects with status, mode, and a light-mauve hero header.
 - **Project execution page** (`/child/project/:projectId`):
-  - 4-step guided flow with per-step checklists, durations, safety hints, and encouraging hints revealed on demand.
+  - 4-step guided flow with per-step checklists, durations, safety hints, and encouraging hints revealed on demand. The "Let's think together" panel includes ready-made hints, a field to describe the problem, and a **personalized AI hint** (Socratic style: one small experiment or question, never the full solution, with immediate safety guidance if anything dangerous is mentioned).
   - Progress bar, step completion, celebration state, and **project completion capture** (final title, what I learned, total time, optional photo).
   - Shows family encouragements received (stars, badges, messages).
 - **Achievement Tree** (`/child/tree`) — a visual growing tree scene (soft purple → sky → meadow gradient) where each completed project becomes a leaf/fruit; tapping a node opens **Project Detail** (`/child/tree/:projectId`) with the child's reflection, skills, and story.
@@ -184,6 +186,7 @@ All authenticated routes share `RequireAuth` → `AppShell`; unknown paths redir
 | Icons | **lucide-react** |
 | Fonts | **Fontsource** variable packages (Baloo Bhaijaan 2, Cairo) |
 | Styling | Plain CSS with custom properties, logical properties (`inset-inline-*`, `padding-inline`, `margin-inline`) for RTL; 12 focused stylesheets imported from `src/index.css` |
+| AI assistant | **Pollinations.ai** OpenAI-compatible text API (`POST https://text.pollinations.ai/openai`, model `openai-fast`, `response_format: json_object`), called keyless from the browser in `src/lib/ai.ts`: project plan generation, idea suggestions, and Socratic hints. Includes a kid-safe Arabic system prompt, JSON validation/sanitization, free-tier limit handling (1 reply / 45 s per network) via a `localStorage` cooldown with countdown, auto-wait and retry, and graceful fallback to the local rule-based engine |
 | State | React Context store (`src/store.tsx`) with a single reducer-style `setState` API |
 | Persistence | `localStorage` under key **`malmoos-app-v3`** (versioned; seed re-hydrates on reset) |
 | Media | Local data-URL image uploads; bundled PNG assets; optional Web Speech API for voice idea input with typing fallback |

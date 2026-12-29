@@ -3,7 +3,8 @@ import type { ProjectStep } from '../types'
 import { makeStep, makeChecks } from '../data'
 
 export interface IdeaAnalysis {
-  key: 'rocket' | 'robot' | 'garden' | 'home' | 'maker'
+  key: 'rocket' | 'robot' | 'garden' | 'home' | 'maker' | 'ai'
+  source?: 'local' | 'ai'
   title: string
   category: string
   summary: string

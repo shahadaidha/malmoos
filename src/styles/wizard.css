@@ -1436,3 +1436,132 @@
   font-weight: 800;
   color: var(--text);
 }
+
+/* ---------- AI assistant ---------- */
+
+.btn-ai {
+  background: #2a1e22;
+  color: #fcfaf6;
+  border-color: #2a1e22;
+  box-shadow: 3px 3px 0 var(--lime);
+}
+
+.btn-ai svg {
+  flex-shrink: 0;
+  color: var(--lime);
+}
+
+.btn-ai:hover {
+  background: #3b2a30;
+  box-shadow: 5px 5px 0 var(--lime);
+}
+
+.ai-idea-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 20px;
+  border: 2px solid #2a1e22;
+  background: linear-gradient(140deg, #f6f9e3 0%, #f4eaf8 100%);
+  color: #2a1e22;
+  box-shadow: 3px 3px 0 rgba(42, 30, 34, 0.9);
+}
+
+.ai-idea-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-idea-head p {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.65;
+  color: rgba(42, 30, 34, 0.78);
+}
+
+.ai-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2px solid #2a1e22;
+  background: var(--mauve);
+  color: #2a1e22;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.ai-idea-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ai-idea-hint {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(42, 30, 34, 0.72);
+}
+
+.ai-idea-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ai-idea-chips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 7px 12px;
+  border-radius: 14px;
+  border: 2px solid #2a1e22;
+  background: #fcfaf6;
+  color: #2a1e22;
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  text-align: start;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(42, 30, 34, 0.85);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  animation: fadeUp 0.22s ease both;
+}
+
+.ai-idea-chips button svg {
+  flex-shrink: 0;
+  color: var(--clay);
+}
+
+.ai-idea-chips button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 rgba(42, 30, 34, 0.85);
+  background: #f5f7dc;
+}
+
+.ai-idea-chips button.selected {
+  background: var(--lime);
+}
+
+.eyebrow.ai-eyebrow {
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2px solid #2a1e22;
+  background: var(--mauve);
+  color: #2a1e22;
+}
+
+[data-theme='dark'] .eyebrow.ai-eyebrow {
+  color: #2a1e22;
+}

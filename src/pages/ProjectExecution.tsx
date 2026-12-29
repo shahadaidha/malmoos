@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
+  Bot,
   Camera,
   Check,
   CheckCircle2,
@@ -13,6 +14,7 @@ import {
   MessageCircleQuestion,
   PartyPopper,
   Play,
+  RefreshCw,
   Rocket,
   ShieldAlert,
   Sparkles,
@@ -23,6 +25,7 @@ import {
 } from 'lucide-react'
 import { useStore } from '../store'
 import { localImageForUpload } from '../lib/ideas'
+import { aiErrorMessage, aiHint, toArabicDigits } from '../lib/ai'
 import { EmptyState, PageHero, Sparkles as SparkleDots, StarBurst, useToast } from '../components/ui'
 
 export function ProjectExecution() {
@@ -37,6 +40,9 @@ export function ProjectExecution() {
   const [hintIndex, setHintIndex] = useState(0)
   const [problem, setProblem] = useState('')
   const [problemDraft, setProblemDraft] = useState('')
+  const [aiHintText, setAiHintText] = useState('')
+  const [aiHintLoading, setAiHintLoading] = useState(false)
+  const [aiWait, setAiWait] = useState(0)
   const [title, setTitle] = useState('')
   const [learned, setLearned] = useState('')
   const [duration, setDuration] = useState('40')
@@ -51,6 +57,9 @@ export function ProjectExecution() {
     setHintIndex(0)
     setProblem('')
     setProblemDraft('')
+    setAiHintText('')
+    setAiHintLoading(false)
+    setAiWait(0)
     setFormError('')
     setFinalData(null)
   }, [projectId])
@@ -165,6 +174,7 @@ export function ProjectExecution() {
     setHintOpen(false)
     setHintIndex(0)
     setProblem('')
+    setAiHintText('')
     toast(`رائع! أنجزت الخطوة ${safeIndex + 1}. لنكمل الخطوة التالية.`)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -177,6 +187,37 @@ export function ProjectExecution() {
     } else {
       setHintIndex(hintIndex + 1)
     }
+  }
+
+  const askAiHint = async (problemText: string) => {
+    if (aiHintLoading) return
+    setAiHintLoading(true)
+    setAiWait(0)
+    try {
+      const hint = await aiHint({
+        projectTitle: project.title,
+        stepTitle: step.title,
+        stepDescription: step.description,
+        problem: problemText.trim() || undefined,
+        age: state.children.find((c) => c.id === project.childId)?.age ?? 9,
+        previousHints: [...step.hints, ...(aiHintText ? [aiHintText] : [])],
+        onWait: setAiWait,
+      })
+      setAiHintText(hint)
+    } catch (err) {
+      toast(aiErrorMessage(err, 'المساعد الذكي غير متاح الآن؛ جرّب التلميحات الجاهزة بالأعلى.'), 'info')
+    } finally {
+      setAiWait(0)
+      setAiHintLoading(false)
+    }
+  }
+
+  const submitProblem = () => {
+    const text = problemDraft.trim()
+    if (!text) return
+    setProblem(text)
+    setProblemDraft('')
+    askAiHint(text)
   }
 
   const onUpload = async (file?: File) => {
@@ -366,24 +407,44 @@ export function ProjectExecution() {
                       onChange={(e) => setProblemDraft(e.target.value)}
                       placeholder="اكتب ما المشكلة التي واجهتك؟ (اختياري)"
                       onKeyDown={(e) => {
-                        if (e.key === 'Enter' && problemDraft.trim()) {
-                          setProblem(problemDraft.trim())
-                          setProblemDraft('')
-                        }
+                        if (e.key === 'Enter') submitProblem()
                       }}
                     />
-                    <button
-                      className="btn btn-soft btn-sm"
-                      onClick={() => {
-                        if (!problemDraft.trim()) return
-                        setProblem(problemDraft.trim())
-                        setProblemDraft('')
-                      }}
-                    >
+                    <button className="btn btn-soft btn-sm" onClick={submitProblem}>
                       شارك المشكلة
                     </button>
                   </div>
                 )}
+
+                <div className="ai-hint-box">
+                  <div className="ai-hint-head">
+                    <span className="ai-hint-ic"><Bot size={20} /></span>
+                    <div>
+                      <strong>المساعد الذكي يفكّر معك</strong>
+                      <small>
+                        {problem
+                          ? 'قرأ مشكلتك، وسيقترح عليك تجربة صغيرة تساعدك على تجاوزها بنفسك.'
+                          : 'تريد تلميحًا مخصصًا لخطوتك؟ اطلبه من المساعد الذكي في أي وقت.'}
+                      </small>
+                    </div>
+                  </div>
+                  {aiHintText && (
+                    <div className="ai-hint-body">
+                      <span className="hint-label ai">تلميح المساعد الذكي</span>
+                      <p>{aiHintText}</p>
+                    </div>
+                  )}
+                  <button className="btn btn-ai btn-sm" onClick={() => askAiHint(problem)} disabled={aiHintLoading}>
+                    {aiHintLoading
+                      ? aiWait > 0
+                        ? <><RefreshCw size={16} className="spin" /> يستعد… {toArabicDigits(aiWait)} ث</>
+                        : <><RefreshCw size={16} className="spin" /> المساعد الذكي يفكّر…</>
+                      : aiHintText
+                        ? <><RefreshCw size={16} /> تلميح ذكي آخر</>
+                        : <><Sparkles size={16} /> اسأل المساعد الذكي</>}
+                  </button>
+                </div>
+
                 <div className="hint-actions">
                   <button className="btn btn-soft" onClick={nextHint}><RefreshCwIcon /> أعطني تلميحًا آخر</button>
                   <button

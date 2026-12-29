@@ -3,6 +3,7 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import {
   ArrowLeft,
   ArrowRight,
+  Bot,
   Check,
   CheckCircle2,
   Clock3,
@@ -20,10 +21,12 @@ import {
   Type,
   User,
   Users,
+  WandSparkles,
   X,
 } from 'lucide-react'
 import { useStore } from '../store'
 import { analyzeIdea, localImageForUpload, type IdeaAnalysis } from '../lib/ideas'
+import { AiError, aiCooldownLeft, aiErrorMessage, aiGeneratePlan, aiSuggestIdeas, toArabicDigits } from '../lib/ai'
 import { buildTools } from '../data'
 import { StarBurst, useToast } from '../components/ui'
 import type { Tool } from '../types'
@@ -57,6 +60,10 @@ export function NewProject() {
   const [recordSec, setRecordSec] = useState(0)
   const [error, setError] = useState('')
   const [analyzing, setAnalyzing] = useState(false)
+  const [aiWait, setAiWait] = useState(0)
+  const [suggesting, setSuggesting] = useState(false)
+  const [aiIdeas, setAiIdeas] = useState<string[]>([])
+  const [ideaCooldown, setIdeaCooldown] = useState(() => aiCooldownLeft())
   const [analysis, setAnalysis] = useState<IdeaAnalysis | null>(null)
   const [mode, setMode] = useState<'family' | 'solo'>('family')
   const [familyIds, setFamilyIds] = useState<string[]>(['mom', 'dad'])
@@ -75,12 +82,39 @@ export function NewProject() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }, [step])
 
+  useEffect(() => {
+    if (ideaCooldown <= 0) return
+    const t = window.setTimeout(() => setIdeaCooldown((s) => Math.max(0, s - 1)), 1000)
+    return () => window.clearTimeout(t)
+  }, [ideaCooldown])
+
   const goStep = (n: number) => {
     if (!analysis) return
     setStep(n)
   }
 
-  const runAnalyze = () => {
+  const suggestIdeas = async () => {
+    if (suggesting || ideaCooldown > 0) return
+    setSuggesting(true)
+    try {
+      const list = await aiSuggestIdeas({
+        age: child.age,
+        grade: child.grade,
+        interest: idea.trim().length >= 3 ? idea.trim() : undefined,
+      })
+      setAiIdeas(list)
+      setIdeaCooldown(aiCooldownLeft())
+      toast('المساعد الذكي يقترح عليك هذه الأفكار — اختر ما يعجبك!')
+    } catch (err) {
+      if (err instanceof AiError && err.code === 'rate') setIdeaCooldown(Math.max(1, err.retryAfter))
+      toast(aiErrorMessage(err, 'المساعد الذكي غير متاح الآن؛ اختر من الأفكار الجاهزة أو اكتب فكرتك بنفسك.'), 'info')
+    } finally {
+      setSuggesting(false)
+    }
+  }
+
+  const runAnalyze = async () => {
+    if (analyzing) return
     if (idea.trim().length < 5) {
       setError('احكِ لنا فكرتك بجملة أو جملتين على الأقل (٥ أحرف).')
       return
@@ -88,14 +122,32 @@ export function NewProject() {
     if (recording) setRecording(false)
     setError('')
     setAnalyzing(true)
-    window.setTimeout(() => {
+    setAiWait(0)
+    try {
+      const result = await aiGeneratePlan({
+        idea: idea.trim(),
+        age: child.age,
+        grade: child.grade,
+        method,
+        imageData: method === 'image' ? imageData : undefined,
+        onWait: setAiWait,
+      })
+      setAnalysis(result)
+      setTools(buildTools(result.missingTools))
+      setAltShown(false)
+      setStep(2)
+      toast('المساعد الذكي جهّز لك خطة مشروعك!')
+    } catch (err) {
       const result = analyzeIdea(idea, method === 'image' ? 'image' : method, imageData)
       setAnalysis(result)
       setTools(buildTools(result.missingTools))
       setAltShown(false)
-      setAnalyzing(false)
       setStep(2)
-    }, 700)
+      toast(aiErrorMessage(err, 'تعذّر الوصول إلى المساعد الذكي الآن، فجهّزنا لك خطة من محرك ملموس الداخلي.'), 'info')
+    } finally {
+      setAiWait(0)
+      setAnalyzing(false)
+    }
   }
 
   const stopRecording = () => {
@@ -303,10 +355,44 @@ export function NewProject() {
             ))}
           </div>
 
+          <div className="ai-idea-box">
+            <div className="ai-idea-head">
+              <span className="ai-badge"><Bot size={15} /> مساعد ملموس الذكي</span>
+              <p>محتار في الفكرة؟ اكتب كلمة عن شيء تحبه (مثل: قطار، فضاء، قطط) ثم دع المساعد الذكي يقترح عليك أفكارًا آمنة وجديدة.</p>
+            </div>
+            <div className="ai-idea-actions">
+              <button className="btn btn-ai" onClick={suggestIdeas} disabled={suggesting || ideaCooldown > 0}>
+                {suggesting
+                  ? <><RefreshCw size={17} className="spin" /> المساعد الذكي يفكّر…</>
+                  : ideaCooldown > 0
+                    ? <><RefreshCw size={17} /> متاح بعد {toArabicDigits(ideaCooldown)} ث</>
+                    : <><WandSparkles size={17} /> {aiIdeas.length ? 'اقترح أفكارًا أخرى' : 'اقترح لي أفكارًا'}</>}
+              </button>
+              {aiIdeas.length > 0 && <span className="ai-idea-hint">اختر فكرة تعجبك، ثم اضغط «حوّل فكرتي إلى خطة».</span>}
+            </div>
+            {aiIdeas.length > 0 && (
+              <div className="ai-idea-chips">
+                {aiIdeas.map((text) => (
+                  <button
+                    key={text}
+                    className={idea === text ? 'selected' : ''}
+                    onClick={() => { setIdea(text); setMethod('text'); setError('') }}
+                  >
+                    <Sparkles size={13} /> {text}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
           <div className="wizard-actions">
             <span className="reassure"><Sparkles size={15} /> لا توجد إجابة خاطئة، فكرتك هي البداية الصحيحة.</span>
             <button className="btn btn-primary btn-lg" onClick={runAnalyze} disabled={analyzing}>
-              {analyzing ? <><RefreshCw size={18} className="spin" /> أفكّر معك…</> : <><Sparkles size={18} /> حوّل فكرتي إلى خطة</>}
+              {analyzing
+                ? aiWait > 0
+                  ? <><RefreshCw size={18} className="spin" /> المساعد الذكي يستعد… {toArabicDigits(aiWait)} ث</>
+                  : <><RefreshCw size={18} className="spin" /> المساعد الذكي يفكّر معك…</>
+                : <><Sparkles size={18} /> حوّل فكرتي إلى خطة</>}
             </button>
           </div>
         </section>
@@ -321,7 +407,9 @@ export function NewProject() {
                 <span className="sticker sticker-dark">فهمنا فكرتك!</span>
               </div>
               <div className="analysis-copy">
-                <span className="eyebrow">اقتراح مساعد ملموس</span>
+                {analysis.source === 'ai'
+                  ? <span className="eyebrow ai-eyebrow"><Sparkles size={13} /> خطة من مساعد ملموس الذكي</span>
+                  : <span className="eyebrow">اقتراح مساعد ملموس</span>}
                 <h2>{analysis.title}</h2>
                 <p>{analysis.summary}</p>
                 <div className="tag-row">

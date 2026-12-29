@@ -22,7 +22,7 @@ A right-to-left Arabic web app that turns kids' ideas into real hands-on project
 ## أبرز المزايا
 
 - واجهة عربية كاملة RTL بهوية بصرية مرحة (أخضر لايم + موف + وردي) وخطوط عربية متغيرة.
-- محلل فكرة محلي يحوّل وصف الفكرة إلى مشروع متكامل: خطوات، قوائم تحقق، تلميحات، أدوات بديلة، وتنبيهات سلامة — دون أي خدمة خارجية.
+- **مساعد ملموس الذكي (ذكاء اصطناعي):** يحوّل فكرة الطفل إلى خطة مشروع كاملة (عنوان، ملخص، خطوات، قوائم تحقق، تلميحات، أدوات ناقصة، وسام، أمان) عبر واجهة متوافقة مع OpenAI من Pollinations.ai تعمل من المتصفح بلا مفاتيح، ويقترح أفكارًا جديدة حسب اهتمام الطفل، ويعطي تلميحًا ذكيًا مخصصًا عند تعثّره — مع محرك محلي احتياطي (`src/lib/ideas.ts`) عند انقطاع الإنترنت أو ازدحام الخدمة.
 - إدخال صوتي اختياري (Web Speech API) مع بديل كتابي.
 - شجرة إنجازات تفاعلية: كل مشروع مكتمل يصبح ثمرة على الشجرة مع رسالة تشجيع العائلة.
 - شارات، مستويات، إحصاءات، وصحيفة مدرسية بترشيح المعلم.
@@ -31,7 +31,7 @@ A right-to-left Arabic web app that turns kids' ideas into real hands-on project
 
 ## التقنيات
 
-React 19 · TypeScript 5.7 · Vite 6 · React Router v7 · vite-plugin-pwa (Workbox) · lucide-react · Fontsource (Baloo Bhaijaan 2 + Cairo) · CSS مخصص بمتغيرات وخصائص منطقية.
+React 19 · TypeScript 5.7 · Vite 6 · React Router v7 · vite-plugin-pwa (Workbox) · lucide-react · Fontsource (Baloo Bhaijaan 2 + Cairo) · Pollinations.ai (OpenAI-compatible text API) · CSS مخصص بمتغيرات وخصائص منطقية.
 
 ## التشغيل المحلي
 

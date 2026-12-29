@@ -823,3 +823,78 @@
 .celebrate-card .award-banner {
   min-width: 250px;
 }
+
+/* ---------- AI thinking partner ---------- */
+
+.ai-hint-box {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 13px;
+  border-radius: 18px;
+  border: 2px dashed #2a1e22;
+  background: #f1ecfa;
+  color: #2a1e22;
+}
+
+.ai-hint-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.ai-hint-ic {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: #2a1e22;
+  color: var(--mauve);
+}
+
+.ai-hint-head > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ai-hint-head strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #2a1e22;
+}
+
+.ai-hint-head small {
+  display: block;
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgba(42, 30, 34, 0.72);
+}
+
+.ai-hint-body {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid #2a1e22;
+  background: #fcfaf6;
+  box-shadow: 2px 2px 0 rgba(42, 30, 34, 0.85);
+  animation: fadeUp 0.22s ease both;
+}
+
+.ai-hint-body p {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.9;
+  color: #2a1e22;
+}
+
+.ai-hint-body .hint-label.ai {
+  background: var(--mauve);
+}
+
+.hint-panel .btn-ai {
+  align-self: flex-start;
+}
