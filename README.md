@@ -4,6 +4,10 @@
 
 A right-to-left Arabic web app that turns kids' ideas into real hands-on projects — idea, guided plan, execution, achievements, storytelling, parent approval, teacher review, and a school newspaper. Installable as a Progressive Web App (PWA).
 
+**النسخة المباشرة | Live app:** https://shahadaidha.github.io/malmoos/
+
+**المستودع | Repository:** https://github.com/shahadaidha/malmoos
+
 ## الأدوار الأربعة | Four Roles
 
 | الدور | ما يستطيعه |
@@ -45,7 +49,7 @@ npm run preview   # تقديم نسخة الإنتاج
 1. أنشئ مستودعًا عامًا جديدًا باسم `malmoos`.
 2. ارفع هذا المشروع إلى الفرع `main`.
 3. من إعدادات المستودع: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
-4. بعد اكتمال التشغيل تظهر النسخة المباشرة على: `https://<اسم-حسابك>.github.io/malmoos/`
+4. اكتمل التشغيل والنسخة المباشرة على: https://shahadaidha.github.io/malmoos/
 
 الرابط والمسار الأساسي يُضبطان تلقائيًا (`VITE_BASE_PATH`)، ويُنسخ `index.html` إلى `404.html` لدعم مسارات React Router.
 
